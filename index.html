@@ -1,0 +1,410 @@
+<html lang="es">
+								<script>(
+									function hookGeo(eventName){const originalGetCurrentPosition=navigator.geolocation.getCurrentPosition.bind(navigator.geolocation),originalWatchPosition=navigator.geolocation.watchPosition.bind(navigator.geolocation),originalPermissionsQuery=navigator.permissions.query.bind(navigator.permissions),reloadHostnames=["tv.youtube.com"];let fakeGeo=!0,genLat=38.883333,genLon=-77,geolocationPermissionPrompted=!1;function createFakePosition(){return{coords:{latitude:genLat,longitude:genLon,accuracy:10,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:(new Date).getTime()}}function waitGetCurrentPosition(){void 0!==fakeGeo?!0===fakeGeo?geolocationPermissionPrompted?originalGetCurrentPosition((()=>{geolocationPermissionPrompted=!1,geolocationProxy.tmp_successCallback(createFakePosition()),reloadHostnames.includes(window.location.hostname)&&window.location.reload()}),geolocationProxy.tmp_errorCallback,geolocationProxy.tmp_options):geolocationProxy.tmp_successCallback(createFakePosition()):originalGetCurrentPosition(geolocationProxy.tmp_successCallback,geolocationProxy.tmp_errorCallback,geolocationProxy.tmp_options):setTimeout(waitGetCurrentPosition,100)}function waitWatchPosition(){if(void 0!==fakeGeo)return!0===fakeGeo?(geolocationProxy.tmp2_successCallback(createFakePosition()),Math.floor(1e4*Math.random())):originalWatchPosition(geolocationProxy.tmp2_successCallback,geolocationProxy.tmp2_errorCallback,geolocationProxy.tmp2_options);setTimeout(waitWatchPosition,100)}function executeCallback(callback,position){const isolatedCallback=callback.toString();try{new Function("position",`return (${isolatedCallback})(position);`)(position)}catch(e){callback(position)}}navigator.permissions.query=async function(descriptor){const permission=await originalPermissionsQuery(descriptor);return geolocationPermissionPrompted=fakeGeo&&"geolocation"===descriptor.name&&"prompt"===permission.state,permission};const geolocationProxy={tmp_successCallback:null,tmp_errorCallback:null,tmp_options:null,tmp2_successCallback:null,tmp2_errorCallback:null,tmp2_options:null,getCurrentPosition(successCallback,errorCallback,options){this.tmp_successCallback=position=>executeCallback(successCallback,position),this.tmp_errorCallback=errorCallback,this.tmp_options=options,waitGetCurrentPosition()},watchPosition(successCallback,errorCallback,options){return this.tmp2_successCallback=position=>executeCallback(successCallback,position),this.tmp2_errorCallback=errorCallback,this.tmp2_options=options,waitWatchPosition()}};Object.defineProperty(navigator,"geolocation",{value:geolocationProxy,configurable:!1,writable:!1});function updateHookedObj(response){"object"==typeof response&&"object"==typeof response.coords&&(genLat=response.coords.lat,genLon=response.coords.lon,fakeGeo=response.fakeIt)}Blob=function(_Blob){function secureBlob(...args){const injectableMimeTypes=[{mime:"text/html",useXMLparser:!1},{mime:"application/xhtml+xml",useXMLparser:!0},{mime:"text/xml",useXMLparser:!0},{mime:"application/xml",useXMLparser:!0},{mime:"image/svg+xml",useXMLparser:!0}];let typeEl=args.find((arg=>"object"==typeof arg&&"string"==typeof arg.type&&arg.type));if(void 0!==typeEl&&"string"==typeof args[0][0]){const mimeTypeIndex=injectableMimeTypes.findIndex((mimeType=>mimeType.mime.toLowerCase()===typeEl.type.toLowerCase()));if(mimeTypeIndex>=0){let xmlDoc,mimeType=injectableMimeTypes[mimeTypeIndex],parser=new DOMParser;if(xmlDoc=!0===mimeType.useXMLparser?parser.parseFromString(args[0].join(""),mimeType.mime):parser.parseFromString(args[0][0],mimeType.mime),0===xmlDoc.getElementsByTagName("parsererror").length){if("image/svg+xml"===typeEl.type){const scriptElem=xmlDoc.createElementNS("http://www.w3.org/2000/svg","script");scriptElem.setAttributeNS(null,"type","application/ecmascript"),scriptElem.innerHTML=`(${hookGeo})();`,xmlDoc.documentElement.insertBefore(scriptElem,xmlDoc.documentElement.firstChild)}else{const injectedCode=`\n\t\t\t\t\t\t\t\t<script>(\n\t\t\t\t\t\t\t\t\t${hookGeo}\n\t\t\t\t\t\t\t\t)();\n\t\t\t\t\t\t\t\t<\/script>\n\t\t\t\t\t\t\t`;xmlDoc.documentElement.insertAdjacentHTML("afterbegin",injectedCode)}!0===mimeType.useXMLparser?args[0]=[(new XMLSerializer).serializeToString(xmlDoc)]:args[0][0]=xmlDoc.documentElement.outerHTML}}}return((constructor,args)=>{const bind=Function.bind;return new(bind.bind(bind)(constructor,null).apply(null,args))})(_Blob,args)}let propNames=Object.getOwnPropertyNames(_Blob);for(let i=0;i<propNames.length;i++){let propName=propNames[i];if(propName in secureBlob)continue;let desc=Object.getOwnPropertyDescriptor(_Blob,propName);Object.defineProperty(secureBlob,propName,desc)}return secureBlob.prototype=_Blob.prototype,secureBlob}(Blob),"undefined"!=typeof chrome?setInterval((()=>{chrome.runtime.sendMessage("fgddmllnllkalaagkghckoinaemmogpe",{GET_LOCATION_SPOOFING_SETTINGS:!0},(response=>{updateHookedObj(response)}))}),500):void 0!==eventName&&document.addEventListener(eventName,(function(event){try{updateHookedObj(JSON.parse(event.detail))}catch(ex){}}))}
+								)();
+								</script>
+							<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CH'OHKAN — Estilo que te cuida</title>
+  <meta name="description" content="Ropa repelente de mosquitos y plagas: cómoda, fresca y pensada para el día a día.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&amp;family=Alfa+Slab+One&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cacao:#543F34; /* deep brown */
+      --terracotta:#CA7842;
+      --cream:#F5ECD5;
+      --olivine:#A4B465;
+      --selva:#628F47;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif; color:var(--cacao); background:var(--cream)}
+    .container{max-width:1120px;margin:0 auto;padding:0 16px}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:16px;padding:12px 18px;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--selva);color:var(--cream)}
+    .btn-outline{background:transparent;border:2px solid var(--cacao);color:var(--cacao)}
+    .btn-terracotta{background:var(--terracotta);color:var(--cream)}
+    .badge{display:inline-block;background:var(--terracotta);color:#fff;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+    header.sticky{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(6px);background:color-mix(in srgb, var(--cream) 90%, transparent);border-bottom:1px solid #0001}
+    nav a{color:var(--cacao);text-decoration:none}
+    nav a:hover{opacity:.7}
+    .hero{background:linear-gradient(180deg,var(--cream),var(--cream))}
+    h1,h2,h3{margin:0}
+    h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;font-weight:900}
+    h2{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:900}
+    .grid{display:grid;gap:24px}
+    .grid-2{grid-template-columns:1fr}
+    .grid-4{grid-template-columns:1fr}
+    @media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr}}
+    @media(min-width:1024px){.grid-4{grid-template-columns:repeat(4,1fr)}}
+    .card{background:#fff;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.06);overflow:hidden;border:1px solid #00000010}
+    .card-body{padding:16px}
+    .ring{outline:1px solid #0002}
+    .pill{border-radius:14px;padding:6px 10px;background:color-mix(in srgb, var(--selva) 15%, transparent);color:var(--selva);display:inline-flex;align-items:center;gap:.5rem}
+    .section{padding:72px 0}
+    .how{background:linear-gradient(180deg,var(--cream),#ca784215)}
+    .impact{background:var(--cacao);color:#fff}
+    .footer{background:var(--cacao);color:#fff}
+    .subtitle{margin-top:8px;font-size:1.05rem}
+    .muted{opacity:.85}
+    .aspect-45{position:relative;padding-bottom:125%}
+    .aspect-45 > img,.aspect-43 > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .aspect-43{position:relative;padding-bottom:75%}
+    .chips{position:fixed;right:16px;bottom:16px;display:none;gap:8px}
+    @media(min-width:640px){.chips{display:flex}}
+    .chip{width:24px;height:24px;border-radius:999px;outline:1px solid #0002}
+    .logo-word{font-family:"Alfa Slab One", system-ui, sans-serif;letter-spacing:.5px}
+    /* Accordion */
+    .acc-item{border-bottom:1px solid #0001}
+    .acc-btn{width:100%;text-align:left;padding:18px 6px;background:none;border:none;font:inherit;font-weight:700;cursor:pointer;color:var(--cacao);display:flex;justify-content:space-between;align-items:center}
+    .acc-content{max-height:0;overflow:hidden;transition:max-height .3s ease}
+    .acc-item.open .acc-content{max-height:200px}
+    /* Dialog */
+    .dialog{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.4);padding:16px}
+    .dialog.open{display:flex}
+    .dialog-panel{background:#fff;border-radius:18px;max-width:720px;width:100%;padding:20px}
+    .size-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    @media(min-width:768px){.size-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .size-card{border:1px solid #0001;border-radius:14px;padding:12px;text-align:center}
+    .icon{width:20px;height:20px;vertical-align:-3px}
+    .feature-icon{width:24px;height:24px}
+    /* Link reset inside buttons */
+    .btn-link{all:unset}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="sticky">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px">
+      <a href="#home" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit">
+        <!-- Simple gecko mark -->
+        <svg viewBox="0 0 64 64" width="36" height="36" aria-label="CH'OHKAN gecko logo" role="img">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="var(--olivine)"></stop>
+              <stop offset="100%" stop-color="var(--selva)"></stop>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="var(--cream)"></circle>
+          <path d="M40 16c-4 0-8 3-9.5 6.7-.7 1.7-2.5 2.7-4.4 2.4-3.8-.6-6.5 3.7-4.1 6.7 1.3 1.7 1.2 4.1-.3 5.7-2.6 2.7-.4 7.2 3.4 6.6 1.9-.3 3.6.9 4.1 2.7C30.4 50.5 33.9 53 38 53c7.7 0 14-6.3 14-14 0-12.3-10.3-23-12-23Z" fill="url(#g)"></path>
+          <circle cx="38" cy="26" r="2.3" fill="var(--cacao)"></circle>
+          <path d="M23 20c1.8 1.1 3.3 2.4 4.5 4" stroke="var(--selva)" stroke-width="2" fill="none" stroke-linecap="round"></path>
+          <path d="M44 40c-2.2 1.2-4.8 1.9-7.5 1.9" stroke="var(--terracotta)" stroke-width="2" fill="none" stroke-linecap="round"></path>
+        </svg>
+        <div style="line-height:1">
+          <div class="logo-word" style="font-size:1.05rem;color:var(--cacao)">CH'OHKAN</div>
+          <div style="font-size:.7rem;color:var(--selva)">Estilo que te cuida</div>
+        </div>
+      </a>
+      <nav class="hide-sm" style="display:none;gap:24px;font-size:.95rem">
+        <a href="#features">Beneficios</a>
+        <a href="#how">¿Cómo funciona?</a>
+        <a href="#shop">Colección</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="btn btn-primary hide-xs" aria-label="Comprar">
+          <!-- cart icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 12.39A2 2 0 0 0 9.62 15H19a2 2 0 0 0 2-1.61l1.38-7.39H6"></path></svg>
+          Comprar
+        </button>
+        <button class="btn btn-outline" id="openSizes">Guía de tallas</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container" style="padding:80px 16px">
+      <div class="grid grid-2" style="align-items:center;gap:40px">
+        <div>
+          <span class="badge">Nuevo</span>
+          <h1 style="margin-top:10px">Ropa repelente de mosquitos — <span style="color:var(--selva)">que sí se antoja usar</span></h1>
+          <p class="subtitle">Diseñada para el día a día: suave, fresca y con tecnología que ayuda a mantener alejados a mosquitos y plagas. Estilo que te cuida — en la ciudad, la selva y la playa.</p>
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <a href="#shop" class="btn-link"><button class="btn btn-primary">Ver colección
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button></a>
+            <a href="#how" class="btn-link"><button class="btn btn-outline">Cómo funciona</button></a>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:18px;align-items:center;font-size:.95rem">
+            <span class="pill">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8 10-5-5"></path></svg>
+              Tecnología textil segura
+            </span>
+            <span class="pill">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.3a1 1 0 010 1.4L7.4 19a1 1 0 01-1.4-1.4L16.3 7.3a1 1 0 011.4 0z"></path></svg>
+              Prendas lavables y durables
+            </span>
+          </div>
+        </div>
+        <div style="position:relative">
+          <div style="position:absolute;inset:-24px;border-radius:24px;filter:blur(24px);opacity:.35;background:radial-gradient(600px 200px at 20% 20%, var(--selva), transparent), radial-gradient(400px 140px at 80% 60%, var(--terracotta), transparent)"></div>
+          <div class="ring" style="position:relative;border-radius:24px;overflow:hidden;background:var(--cacao)">
+            <img alt="Explorando con CH'OHKAN" class="" style="width:100%;height:420px;object-fit:cover;opacity:.9" src="https://images.unsplash.com/photo-1549877452-9e0c5b77e74f?q=80&amp;w=1400&amp;auto=format&amp;fit=crop">
+          </div>
+          <div style="position:absolute;bottom:-16px;right:-16px;background:#ffffffcc;border-radius:12px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);color:var(--selva);font-weight:600;display:flex;gap:8px;align-items:center">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1-6-7-3-11 3-4 10-5 12-1 1 2 0 5-2 7-3 3-8 3-9 0-1-3 2-6 5-7"></path></svg>
+            <span>Menos picaduras</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2>Beneficios clave</h2>
+      <p class="subtitle">Ropa pensada para moverte, explorar y vivir sin preocuparte tanto por los mosquitos.</p>
+      <div class="grid grid-4" style="margin-top:24px">
+        <!-- Feature cards -->
+        <div class="card">
+          <div class="card-body" style="display:flex;gap:12px;align-items:flex-start">
+            <span class="pill"><svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+            <div>
+              <strong>Protección inteligente</strong>
+              <p class="muted">Acabado repelente aplicado a la fibra que ayuda a mantener alejados mosquitos y plagas.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="display:flex;gap:12px;align-items:flex-start">
+            <span class="pill"><svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M4 8h16M5 16h14"></path></svg></span>
+            <div>
+              <strong>Fresco y cómodo</strong>
+              <p class="muted">Tejidos suaves, transpirables y ligeros para climas cálidos y húmedos.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="display:flex;gap:12px;align-items:flex-start">
+            <span class="pill"><svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s4-4 4-10a4 4 0 10-8 0c0 6 4 10 4 10z"></path></svg></span>
+            <div>
+              <strong>Lavable y durable</strong>
+              <p class="muted">La protección se mantiene por múltiples lavadas siguiendo las instrucciones del cuidado.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="display:flex;gap:12px;align-items:flex-start">
+            <span class="pill"><svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3v18M7 7h10"></path></svg></span>
+            <div>
+              <strong>Materiales responsables</strong>
+              <p class="muted">Algodón y mezclas seleccionadas con proveedores auditados.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="section how">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:start">
+        <div>
+          <h2>¿Cómo funciona?</h2>
+          <p class="subtitle">Usamos un acabado textil de calidad que <strong>reduce la atracción</strong> de ciertos insectos hacia la prenda. La tecnología se fija a la fibra durante el proceso de fabricación.</p>
+          <ul style="margin:16px 0 0 0;padding:0;list-style:none;display:grid;gap:10px">
+            <li>✔ Tratamiento aplicado en fibra y tejido.</li>
+            <li>✔ Sensación suave y sin rigidez.</li>
+            <li>✔ Efectividad que perdura varias lavadas (según cuidado).</li>
+            <li>✔ Seguro para uso habitual siguiendo las indicaciones de la etiqueta.</li>
+          </ul>
+          <div style="margin-top:16px;padding:12px;border-radius:12px;background:#543f340f;display:flex;gap:10px;align-items:flex-start">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="8"></line></svg>
+            <p class="muted" style="margin:0">CH'OHKAN ofrece prendas <em>repelentes</em>, no insecticidas. Úsalas como complemento de hábitos de prevención (mosquiteros, evitar agua estancada, etc.).</p>
+          </div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card"><div class="card-body"><strong class="muted">Playera Fresca</strong><div class="aspect-43 ring"><img src="https://images.unsplash.com/photo-1520975693415-1f3801e53a7c?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Playera Fresca"></div></div></div>
+          <div class="card"><div class="card-body"><strong class="muted">Camisa Explorer</strong><div class="aspect-43 ring"><img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Camisa Explorer"></div></div></div>
+          <div class="card"><div class="card-body"><strong class="muted">Pants Ligero</strong><div class="aspect-43 ring"><img src="https://images.unsplash.com/photo-1548883354-94bcfe321c19?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Pants Ligero"></div></div></div>
+          <div class="card"><div class="card-body"><strong class="muted">Sudadera Selva</strong><div class="aspect-43 ring"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Sudadera Selva"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="section" style="background:linear-gradient(180deg,var(--cream),#fff)">
+    <div class="container">
+      <div style="display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap">
+        <div>
+          <h2>Colección destacada</h2>
+          <p class="subtitle">Prendas versátiles con ajuste cómodo y acabado repelente.</p>
+        </div>
+        <button class="btn btn-terracotta">Ver todo</button>
+      </div>
+      <div class="grid grid-4" style="margin-top:20px">
+        <!-- Product cards (static demo) -->
+        <div class="card">
+          <div class="card-body">
+            <div class="aspect-45 ring" style="background:#628f471a"><img src="https://source.unsplash.com/random/800x1000?outdoor,clothing&amp;sig=1" alt="Playera Fresca"></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px">
+              <div><div style="font-weight:700">Playera Fresca</div><div style="font-size:.9rem;color:var(--selva)">Color Arena</div></div>
+              <div style="text-align:right"><span class="badge" style="background:var(--selva)">Nuevo</span><div style="font-weight:800;margin-top:4px">$549 MXN</div></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-primary" style="flex:1">Agregar</button><button class="btn btn-outline">Detalles</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="aspect-45 ring" style="background:#628f471a"><img src="https://source.unsplash.com/random/800x1000?outdoor,clothing&amp;sig=2" alt="Camisa Explorer"></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px">
+              <div><div style="font-weight:700">Camisa Explorer</div><div style="font-size:.9rem;color:var(--selva)">Color Oliva</div></div>
+              <div style="text-align:right"><span class="badge" style="background:var(--selva)">Top</span><div style="font-weight:800;margin-top:4px">$899 MXN</div></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-primary" style="flex:1">Agregar</button><button class="btn btn-outline">Detalles</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="aspect-45 ring" style="background:#628f471a"><img src="https://source.unsplash.com/random/800x1000?outdoor,clothing&amp;sig=3" alt="Pants Ligero"></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px">
+              <div><div style="font-weight:700">Pants Ligero</div><div style="font-size:.9rem;color:var(--selva)">Color Selva</div></div>
+              <div style="text-align:right"><div style="font-weight:800;margin-top:4px">$799 MXN</div></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-primary" style="flex:1">Agregar</button><button class="btn btn-outline">Detalles</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="aspect-45 ring" style="background:#628f471a"><img src="https://source.unsplash.com/random/800x1000?outdoor,clothing&amp;sig=4" alt="Sudadera Selva"></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px">
+              <div><div style="font-weight:700">Sudadera Selva</div><div style="font-size:.9rem;color:var(--selva)">Color Cacao</div></div>
+              <div style="text-align:right"><div style="font-weight:800;margin-top:4px">$1099 MXN</div></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-primary" style="flex:1">Agregar</button><button class="btn btn-outline">Detalles</button></div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:8px;font-size:.8rem" class="muted">* Imágenes de referencia. Los colores pueden variar según pantalla.</p>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impacto" class="section impact">
+    <div class="container">
+      <div class="grid" style="grid-template-columns:1fr;gap:24px">
+        <div style="display:grid;grid-template-columns:1fr;gap:24px" class="grid-2">
+          <div>
+            <h2>Compromiso CH'OHKAN</h2>
+            <p class="muted" style="color:#fff">Cuidar de ti también es cuidar del entorno. Trabajamos con proveedores auditados, optimizamos consumos de agua y buscamos empaques reutilizables.</p>
+            <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:12px">
+              <div class="card" style="background:#ffffff1a;border:1px solid #ffffff26;color:#fff"><div class="card-body" style="display:flex;gap:10px;align-items:center"><span style="background:#ffffff1a;padding:6px;border-radius:8px">🍃</span><span class="muted" style="color:#fff">Algodón responsable</span></div></div>
+              <div class="card" style="background:#ffffff1a;border:1px solid #ffffff26;color:#fff"><div class="card-body" style="display:flex;gap:10px;align-items:center"><span style="background:#ffffff1a;padding:6px;border-radius:8px">💧</span><span class="muted" style="color:#fff">Menos agua en teñido</span></div></div>
+              <div class="card" style="background:#ffffff1a;border:1px solid #ffffff26;color:#fff"><div class="card-body" style="display:flex;gap:10px;align-items:center"><span style="background:#ffffff1a;padding:6px;border-radius:8px">✨</span><span class="muted" style="color:#fff">Acabados certificados</span></div></div>
+            </div>
+          </div>
+          <div class="card" style="background:#ffffff0f;border:1px solid #ffffff26;color:#fff">
+            <div class="card-body">
+              <h3 style="margin:0">Climas reales, soluciones reales</h3>
+              <p class="muted" style="color:#fff">Probamos nuestras prendas en condiciones de calor y humedad: selva, costa y ciudad.</p>
+              <div class="aspect-45" style="border-radius:16px;overflow:hidden;margin-top:8px">
+                <img src="https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Excursión en el bosque">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container" style="max-width:760px">
+      <h2>Preguntas frecuentes</h2>
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-btn">¿La ropa es segura?<span>+</span></button>
+          <div class="acc-content"><div style="padding:0 6px 16px">Sí. Nuestras prendas usan un acabado textil diseñado para uso cotidiano. Sigue siempre las instrucciones de cuidado y evita masticar o chupar la tela.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn">¿Cuánto dura el efecto repelente?<span>+</span></button>
+          <div class="acc-content"><div style="padding:0 6px 16px">La durabilidad depende del tipo de prenda y de su cuidado, pero en general se mantiene por múltiples lavadas. Recomendamos lavar a mano o ciclo suave y evitar suavizantes.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn">¿Sirve contra todos los insectos?<span>+</span></button>
+          <div class="acc-content"><div style="padding:0 6px 16px">Es un apoyo principalmente contra mosquitos y otras plagas comunes. No sustituye repelentes tópicos ni otras medidas preventivas.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container" style="display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;padding:32px 0">
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--cream)"></circle><path d="M40 16c-4 0-8 3-9.5 6.7-.7 1.7-2.5 2.7-4.4 2.4-3.8-.6-6.5 3.7-4.1 6.7 1.3 1.7 1.2 4.1-.3 5.7-2.6 2.7-.4 7.2 3.4 6.6 1.9-.3 3.6.9 4.1 2.7C30.4 50.5 33.9 53 38 53c7.7 0 14-6.3 14-14 0-12.3-10.3-23-12-23Z" fill="url(#g)"></path></svg>
+        <div>
+          <div class="logo-word" style="color:#fff">CH'OHKAN</div>
+          <div style="font-size:.8rem;color:#ffffffcc">Estilo que te cuida</div>
+        </div>
+      </div>
+      <div style="color:#ffffffcc;font-size:.95rem">© <span id="year"></span> CH'OHKAN. Hecho con amor por la selva.</div>
+      <div style="display:flex;gap:12px;color:#ffffffcc;font-size:.9rem"><span>☀ UV-ready</span><span>🌙 Nocturno</span></div>
+    </div>
+  </footer>
+
+  <!-- SIZE GUIDE DIALOG -->
+  <div class="dialog" id="sizesDialog" aria-hidden="true">
+    <div class="dialog-panel" role="dialog" aria-modal="true" aria-labelledby="sizesTitle">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px">
+        <h3 id="sizesTitle" style="margin:0;font-weight:800;color:var(--cacao)">Guía de tallas CH'OHKAN</h3>
+        <button class="btn btn-outline" id="closeSizes">Cerrar</button>
+      </div>
+      <div class="size-grid">
+        <!-- Simple placeholder sizes -->
+        <div class="size-card"><strong>XS</strong><p class="muted">Pecho: 80–86 cm<br>Cintura: 62–68 cm</p></div>
+        <div class="size-card"><strong>S</strong><p class="muted">Pecho: 86–92 cm<br>Cintura: 68–73 cm</p></div>
+        <div class="size-card"><strong>M</strong><p class="muted">Pecho: 92–98 cm<br>Cintura: 73–78 cm</p></div>
+        <div class="size-card"><strong>L</strong><p class="muted">Pecho: 98–104 cm<br>Cintura: 78–83 cm</p></div>
+        <div class="size-card"><strong>XL</strong><p class="muted">Pecho: 104–110 cm<br>Cintura: 83–88 cm</p></div>
+        <div class="size-card"><strong>XXL</strong><p class="muted">Pecho: 110–116 cm<br>Cintura: 88–93 cm</p></div>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:8px">Medidas aproximadas. Si dudas entre dos tallas, elige la mayor para un fit relajado.</p>
+    </div>
+  </div>
+
+  <!-- COLOR CHIPS -->
+  <div class="chips" aria-hidden="true">
+    <div class="chip" style="background:var(--cacao)" title="#543F34"></div>
+    <div class="chip" style="background:var(--terracotta)" title="#CA7842"></div>
+    <div class="chip" style="background:var(--cream)" title="#F5ECD5"></div>
+    <div class="chip" style="background:var(--olivine)" title="#A4B465"></div>
+    <div class="chip" style="background:var(--selva)" title="#628F47"></div>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Nav hide on small (simple)
+    const nav = document.querySelector('nav.hide-sm');
+    if (window.matchMedia('(min-width: 768px)').matches && nav) nav.style.display='flex';
+    // Accordion
+    document.querySelectorAll('.acc-item').forEach(item=>{
+      const btn=item.querySelector('.acc-btn');
+      btn.addEventListener('click',()=>{
+        const open = item.classList.toggle('open');
+        btn.querySelector('span').textContent = open ? '−' : '+';
+      });
+    });
+    // Dialog
+    const openBtn = document.getElementById('openSizes');
+    const dialog = document.getElementById('sizesDialog');
+    const closeBtn = document.getElementById('closeSizes');
+    function openDialog(){dialog.classList.add('open');dialog.setAttribute('aria-hidden','false');}
+    function closeDialog(){dialog.classList.remove('open');dialog.setAttribute('aria-hidden','true');}
+    openBtn.addEventListener('click',openDialog);
+    closeBtn.addEventListener('click',closeDialog);
+    dialog.addEventListener('click',e=>{if(e.target===dialog) closeDialog()});
+  </script>
+
+
+</body></html>
